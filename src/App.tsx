@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { lazy, Suspense } from "react";
-import { Navbar } from "./components/Navbar";
 import "./App.css";
 
 const SignIn = lazy(() => import("./pages/SignIn"));
@@ -12,7 +11,6 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 function App() {
     return (
         <>
-            <Navbar />
             <Suspense fallback={<div>Loading...</div>}>
                 <Routes>
                     <Route path="/" element={<Navigate to="/signin" />} />

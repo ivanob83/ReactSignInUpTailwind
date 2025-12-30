@@ -1,6 +1,6 @@
-# ReactSignInUp
+# ReactSignInUpTailwind
 
-**ReactSignInUp** is a modern authentication module for React applications, built with **TypeScript**, **React Hook Form**, **Firebase Authentication**, **Redux Toolkit**, and **Material-UI / Tailwind CSS**. It provides fully functional sign-up, sign-in, forgot password, and reset password flows.
+**ReactSignInUpTailwind** is a modern authentication module for React applications, built with **TypeScript**, **React Hook Form**, **Firebase Authentication**, **Redux Toolkit**, and **Tailwind CSS**. It provides fully functional sign-up, sign-in, forgot password, and reset password flows.
 
 ---
 
@@ -19,7 +19,7 @@
     Supports Google and GitHub OAuth login.
 
 -   **Responsive UI**  
-    Clean, modular UI with Material-UI components and optional Tailwind styling.
+    Clean, modular with Tailwind styling.
 
 -   **Error Handling**  
     Inline form validation and Firebase error messages.
@@ -34,6 +34,7 @@
 -   Redux Toolkit + redux-persist
 -   Bootstrap
 -   React Router v6
+-   Tailwind
 
 ---
 
@@ -42,6 +43,7 @@
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/ReactSignInUp.git
-cd ReactSignInUp
+git clone https://github.com/yourusername/ReactSignInUpTailwind.git
+cd ReactSignInUpTailwind
+
 ```

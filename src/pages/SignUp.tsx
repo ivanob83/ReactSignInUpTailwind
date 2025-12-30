@@ -9,6 +9,7 @@ import { FirebaseError } from "firebase/app";
 import { setUser } from "@/store/authSlice";
 import { useDispatch } from "react-redux";
 import type { SubmitHandler } from "react-hook-form";
+import Button from "../components/Button";
 
 export default function SignUp() {
     const dispatch = useDispatch();
@@ -82,84 +83,134 @@ export default function SignUp() {
 
     return (
         <>
-            <div className="form-container">
-                <form className="auth-form" onSubmit={handleSubmit(onSubmit)}>
-                    <h2 className="form-title">Create Account</h2>
-
-                    <p className="form-subtitle">
+            <div className="flex min-h-screen flex-col justify-center px-6 py-12 lg:px-8 min-h-screen bg-gray-50">
+                <div className="sm:mx-auto sm:w-full sm:max-w-sm bg-white rounded-lg shadow-md p-8">
+                    <img
+                        alt="Your Company"
+                        src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
+                        className="mx-auto h-10 w-auto"
+                    />
+                    <h2 className="mt-5 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
+                        Create Account
+                    </h2>
+                    <p className="text-sm/6 text-gray-900 text-center mt-1">
                         Start your 30-day free trial today
                     </p>
 
                     {authError && (
-                        <div className="error-message">{authError}</div>
+                        <div className="mt-5 text-center bg-red-100 border border-red-400 text-sm/6 text-red-600">
+                            {authError}
+                        </div>
                     )}
 
-                    <div className="mb-3">
-                        <label className="form-label">Email</label>
-                        <input
-                            type="email"
-                            className="form-control"
-                            placeholder="Enter your email"
-                            {...register("email", {
-                                required: "Email is required",
-                                pattern: {
-                                    value: /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/,
-                                    message: "Invalid email address",
-                                },
-                            })}
-                        />
-                        {errors.email && (
-                            <div className="error-message">
-                                {errors.email.message}
+                    <form
+                        action="#"
+                        method="POST"
+                        className="space-y-6 mt-5"
+                        onSubmit={handleSubmit(onSubmit)}
+                    >
+                        <div>
+                            <label
+                                htmlFor="email"
+                                className="block text-sm/6 font-medium text-gray-900"
+                            >
+                                Email
+                            </label>
+                            <div className="mt-2">
+                                <input
+                                    type="email"
+                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                                    {...register("email", {
+                                        required: "Email is required",
+                                        pattern: {
+                                            value: /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/,
+                                            message: "Invalid email address",
+                                        },
+                                    })}
+                                />
                             </div>
-                        )}
-                    </div>
-                    <div className="mb-4">
-                        <label className="form-label">Password</label>
-                        <input
-                            type="password"
-                            className="form-control"
-                            placeholder="Choose a password"
-                            {...register("password", {
-                                required: "Password is required",
-                                minLength: {
-                                    value: 8,
-                                    message:
-                                        "Password must be at least 8 characters",
-                                },
-                            })}
-                        />
-                        {errors.password && (
-                            <div className="error-message">
-                                {errors.password.message}
+                            {errors.email && (
+                                <div className="text-sm/6 text-red-600 mt-1">
+                                    {errors.email.message}
+                                </div>
+                            )}
+                        </div>
+
+                        <div>
+                            <div className="flex items-center justify-between">
+                                <label
+                                    htmlFor="password"
+                                    className="block text-sm/6 font-medium text-gray-900"
+                                >
+                                    Password
+                                </label>
+                                <div className="text-sm">
+                                    <a
+                                        href="#"
+                                        className="font-semibold text-indigo-600 hover:text-indigo-500"
+                                    >
+                                        Forgot password?
+                                    </a>
+                                </div>
                             </div>
-                        )}
+                            <div className="mt-2">
+                                <input
+                                    type="password"
+                                    className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                                    placeholder="Choose a password"
+                                    {...register("password", {
+                                        required: "Password is required",
+                                        minLength: {
+                                            value: 8,
+                                            message:
+                                                "Password must be at least 8 characters",
+                                        },
+                                    })}
+                                />
+                                {errors.password && (
+                                    <div className="text-sm/6 text-red-600 mt-1">
+                                        {errors.password.message}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        <div>
+                            <Button type="submit" fullWidth variant="primary">
+                                Create account
+                            </Button>
+                        </div>
+                    </form>
+
+                    <div className="flex items-center gap-4 my-6">
+                        <div className="flex-1 border-t border-gray-300"></div>
+                        <span className="text-sm text-gray-500">or</span>
+                        <div className="flex-1 border-t border-gray-300"></div>
                     </div>
-                    <button type="submit" className="btn btn-primary w-100">
-                        Create account
+
+                    <button
+                        type="button"
+                        className="flex w-full justify-center items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm/6 font-semibold text-gray-900 shadow-xs hover:bg-gray-50"
+                        onClick={handleGoogleAuth}
+                    >
+                        <img
+                            src={GoogleIcon}
+                            alt="Google"
+                            className="h-5 w-5"
+                        />
+                        Continue with Google
                     </button>
-                    <div className="sign-up mt-4 mx-2">
+
+                    <p className="mt-10 text-center text-sm/6 text-gray-500">
                         Already have an account?
-                        <Link to="/signin" className="mx-2">
+                        <Link
+                            to="/signin"
+                            className="font-semibold ml-1 text-indigo-600 hover:text-indigo-500"
+                        >
                             Sign In
                         </Link>
-                    </div>
-
-                    <div className="divider">or</div>
-
-                    <div className="d-grid gap-2 mb-4">
-                        <button
-                            type="button"
-                            className="btn social-btn"
-                            onClick={handleGoogleAuth}
-                        >
-                            <span className="button-icon">
-                                <img src={GoogleIcon} />
-                            </span>
-                            Continue with Google
-                        </button>
-                    </div>
-                </form>
+                    </p>
+                </div>
             </div>
         </>
     );

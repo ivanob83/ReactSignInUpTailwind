@@ -21,7 +21,7 @@ export const Logout = () => {
     return (
         <button
             onClick={logout}
-            className="btn btn-link text-decoration-none text-primary"
+            className="font-semibold text-indigo-600 hover:text-indigo-500"
         >
             Logout
         </button>

@@ -1,5 +1,5 @@
 {
-    "name": "react-signin-up",
+    "name": "react-signin-up-tailwind",
     "private": true,
     "version": "0.0.0",
     "type": "module",
@@ -17,6 +17,7 @@
         "@mui/icons-material": "^7.3.6",
         "@mui/material": "^7.3.6",
         "@reduxjs/toolkit": "^2.11.2",
+        "@tailwindcss/vite": "^4.1.18",
         "@tailwindplus/elements": "^1.0.21",
         "firebase": "^12.7.0",
         "react": "^19.2.0",
